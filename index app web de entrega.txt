@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensagem padrão para solicitação de entrega 
+</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 15px;
+      max-width: 500px;
+      margin: auto;
+      background: #f7f7f7;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #0642b3;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      background: #230492;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #128C7E;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="ulr da logo" alt="Logo da Loja">
+  <h2>Mensagem padrão de 
+    solicitação de entrega</h2>
+</header>
+
+<form id="pedidoForm">
+  <input type="text" id="nome" placeholder="Nome do cliente" required>
+  <textarea id="enderecoEntrega" placeholder="Endereço da entrega" required></textarea>
+  <input type="text" id="taxa" placeholder="Valor da taxa (ex: 15,00)" required>
+  <select id="volta">
+    <option value="Não">Volta: Não</option>
+    <option value="Sim">Volta: Sim</option>
+  </select>
+  <button type="submit">Enviar pelo WhatsApp</button>
+</form>
+
+<script>
+  // Configuração pré-definida da loja
+  const enderecoLoja = "Rua Antonio Porpino, 248 Saudade-Castanhal";
+  const whatsappLoja = "5591992875156"; // DDI + DDD + número, sem símbolos
+
+  document.getElementById('pedidoForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const enderecoEntrega = document.getElementById('enderecoEntrega').value.trim();
+    const taxa = document.getElementById('taxa').value.trim();
+    const volta = document.getElementById('volta').value;
+
+    if (!nome || !enderecoEntrega || !taxa) {
+      alert("Por favor, preencha todos os campos.");
+      return;
+    }
+
+    const mensagem = `
+Mensagem padrão para solicitação de entrega
+
+Endereço da retirada:
+${enderecoLoja}
+
+Endereço da entrega:
+${enderecoEntrega}
+
+Nome do cliente: ${nome}
+
+Valor da taxa: ${taxa}
+
+Volta: ${volta}
+    `;
+
+    const texto = encodeURIComponent(mensagem);
+const link = `https://wa.me/5591987672201?text=${texto}`;
+window.open(link, '_blank');
+
+// Limpar formulário
+document.getElementById('pedidoForm').reset();
+document.getElementById('volta').value = 'Não';
+  });
+</script>
+
+</body>
+</html>
